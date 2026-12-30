@@ -1,14 +1,19 @@
 # bump: findutils-version /FINDUTILS_VERSION="(.*)"/ https://git.savannah.gnu.org/git/findutils.git|semver:*
-FINDUTILS_VERSION="4.10.0"
+FINDUTILS_VERSION="4.11.0"
 
 export ZOPEN_DEV_URL="https://git.savannah.gnu.org/git/findutils.git"
 export ZOPEN_CATEGORIES="utilities"
-export ZOPEN_DEV_DEPS="curl make gzip tar"
+export ZOPEN_DEV_DEPS="make"
 export ZOPEN_STABLE_URL="https://ftp.gnu.org/gnu/findutils/findutils-${FINDUTILS_VERSION}.tar.xz"
-export ZOPEN_STABLE_DEPS="curl make xz tar zoslib coreutils"
+export ZOPEN_STABLE_DEPS="make coreutils"
 export ZOPEN_BUILD_LINE="STABLE"
 
-export ZOPEN_CHECK_OPTS="-i check"
+export ZOPEN_CHECK="zopen_check"
+zopen_check()
+{
+  ZOSLIB_ERROR_COMPAT=1 _EDC_ADD_ERRNO2=0 make -i check
+}
+
 zopen_check_results()
 {
 chk="$1/$2_check.log"
