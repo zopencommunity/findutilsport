@@ -8,7 +8,12 @@ export ZOPEN_STABLE_URL="https://ftp.gnu.org/gnu/findutils/findutils-${FINDUTILS
 export ZOPEN_STABLE_DEPS="make coreutils"
 export ZOPEN_BUILD_LINE="STABLE"
 
-export ZOPEN_CHECK_OPTS="-i check"
+export ZOPEN_CHECK="zopen_check"
+zopen_check()
+{
+  ZOSLIB_ERROR_COMPAT=1 _EDC_ADD_ERRNO2=0 make -i check
+}
+
 zopen_check_results()
 {
 chk="$1/$2_check.log"
